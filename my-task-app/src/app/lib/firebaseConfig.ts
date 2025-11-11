@@ -1,6 +1,6 @@
-import { initializeApp } from "firebase/app";
-// import { getAuth } from "firebase/auth";
-// import { getFirestore } from "firebase/firestore";
+import { initializeApp, getApps } from "firebase/app";
+import { getAuth } from "firebase/auth";
+import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -12,7 +12,15 @@ const firebaseConfig = {
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
 };
 
-const app = initializeApp(firebaseConfig);
+// Avoid re-initializing Firebase if it's already initialized
+const app = !getApps().length ? initializeApp(firebaseConfig) : getApps()[0];
 
-// export const auth = getAuth(app);
-// export const db = getFirestore(app);
+//  Check if initialization succeeded
+if (app?.name) {
+  console.log(" Firebase successfully initialized:", app.name);
+} else {
+  console.error(" Firebase initialization failed");
+}
+
+export const auth = getAuth(app);
+export const db = getFirestore(app);

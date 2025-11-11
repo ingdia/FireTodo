@@ -1,3 +1,5 @@
+import "@/app/lib/firebaseConfig";
+
 import Image from "next/image";
 
 export default function Home() {
