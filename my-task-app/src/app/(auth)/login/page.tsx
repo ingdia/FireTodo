@@ -3,9 +3,12 @@ import Link from 'next/link'
 import React from 'react'
 import {login} from "../auth"
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
 
-function Page() {
+
+function Login() {
   const [email, setEmail] = useState<string>("");
+  const router = useRouter();
   const [password, setPassword] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -17,6 +20,7 @@ function Page() {
       setError(null);
       await login(email, password);
       alert(" Login successful!");
+      router.push("/dashboard")
     }
     catch (err: unknown) {
       setError("Failed to login user");
@@ -51,4 +55,4 @@ function Page() {
   )
 }
 
-export default Page
+export default Login

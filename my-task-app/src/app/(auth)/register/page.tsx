@@ -3,8 +3,10 @@ import { useState } from 'react'
 import Link from 'next/link'
 import React from 'react'
 import {register} from '../auth'
+import { useRouter } from 'next/navigation'
 
 function Page() {
+  const router = useRouter();
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
@@ -17,8 +19,9 @@ function Page() {
       setError(null);
        await register(email, password);
        alert(" Registration successful!");
+       router.push("/login");
     }
-    catch (err: unknown) {
+    catch (error: unknown) {
       setError("Failed to register user");
     }
     finally {
