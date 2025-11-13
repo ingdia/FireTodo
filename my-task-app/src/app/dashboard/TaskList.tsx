@@ -6,15 +6,16 @@ import { Task } from "../types/taskTypes";
 type TaskListProps = {
   tasks: Task[];
   onDelete: (id: string) => void;
+  onEdit: (task: Task) => void;
 };
 
-function TaskList({ tasks, onDelete }: TaskListProps) {
+function TaskList({ tasks, onDelete,onEdit }: TaskListProps) {
   return (
     <div>
       <h2 className="text-2xl font-bold mb-4">Task List</h2>
       <div className="grid grid-cols-4 gap-4">
         {tasks.length > 0 ? (
-          tasks.map((task) => <TaskCard key={task.id} task={task} onDelete={onDelete} />)
+          tasks.map((task) => <TaskCard key={task.id} task={task} onDelete={onDelete} onEdit={onEdit} />)
         ) : (
           <p>No tasks yet — add one above!</p>
         )}

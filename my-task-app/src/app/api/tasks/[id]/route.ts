@@ -9,7 +9,7 @@ export async function PUT(req:Request, context: {params: any } ){
             return NextResponse.json({error:"Task ID is required"}, {status:400});
         }
         const data = await req.json();
-        const taskRef = doc(db, "Tasks", id);
+        const taskRef = doc(db, "tasks", id);
         await updateDoc (taskRef, {
             ...data,
             updatedAt: new Date(),
@@ -26,7 +26,7 @@ export async function DELETE (req: Request, context: {params: any}){
         if (!id){
             return NextResponse.json({error:"Task ID is required"}, {status:400});
         }
-        const taskRef = doc (db, "Tasks", id);
+        const taskRef = doc (db, "tasks", id);
         await deleteDoc(taskRef);
         return NextResponse.json({message: "Task deleted successfully"});
     }

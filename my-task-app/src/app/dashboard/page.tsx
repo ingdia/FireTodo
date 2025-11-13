@@ -3,9 +3,12 @@ import React, { useState, useEffect } from "react";
 import TaskList from "./TaskList";
 import TaskForm from "./TaskForm";
 import { Task } from "../types/taskTypes";
+import EditTaskModel from "../components/EditTaskModel";
 
 function Page() {
   const [tasks, setTasks] = useState<Task[]>([]);
+  const [editingTask, setEditingTask] = useState<Task | null>(null);
+
 
   // Load tasks initially
   useEffect(() => {
@@ -37,11 +40,24 @@ function Page() {
     }
   }
 
+  async function handleEditSave(updatedTask:Task){
+    const myTaskList = tasks.map((t)=> t.id=== updatedTask.id ? updatedTask: t)
+    setTasks(myTaskList)
+  }
   return (
     <div className="p-20 bg-gray-400/90 text-gray-300 font-serif min-h-screen">
       <h1 className="text-3xl font-bold mb-6">Task Board</h1>
       <TaskForm tasks={tasks} setTasks={setTasks} />
-      <TaskList tasks={tasks}  onDelete={handleDelete} />
+      <TaskList tasks={tasks}  onDelete={handleDelete} onEdit={setEditingTask} />
+      {
+        editingTask && (
+          <EditTaskModel 
+          task={editingTask}
+          onClose={()=>setEditingTask(null)}
+          onSave={handleEditSave}
+          />
+        )
+      }
     </div>
   );
 }
