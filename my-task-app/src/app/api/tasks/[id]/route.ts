@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import {db} from "../../../lib/firebaseConfig";
-import {doc, updateDoc, deleteDoc, getDoc} from "firebase/firestore";
+import {doc, updateDoc, deleteDoc} from "firebase/firestore";
 
 export async function PUT(req:Request, context: {params: any } ){
     try{

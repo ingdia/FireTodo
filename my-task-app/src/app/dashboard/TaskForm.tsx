@@ -41,12 +41,13 @@ function TaskForm({tasks,setTasks,}: {tasks: Task[];setTasks: React.Dispatch<Rea
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white/10 p-6 rounded-lg mb-8 flex flex-col gap-3"
+      className="p-6 rounded-4xl mb-8 w-1/2 border bg-gray-200 mt-10 "
     >
-      <input
+    <div className="flex flex-col gap-4 px-4 ">
+        <input
         type="text"
         placeholder="Enter task title"
-        className="p-2 rounded text-black"
+        className="p-2 rounded-2xl border text-black"
         value={formData.title}
         onChange={(e) => setFormData({ ...formData, title: e.target.value })}
         required
@@ -54,14 +55,16 @@ function TaskForm({tasks,setTasks,}: {tasks: Task[];setTasks: React.Dispatch<Rea
       <input
         type="text"
         placeholder="Enter task description"
-        className="p-2 rounded text-black"
+        className="p-2 rounded-2xl border text-black"
         value={formData.description}
         onChange={(e) =>
           setFormData({ ...formData, description: e.target.value })
         }
       />
-      <select
-        className="p-2 rounded text-black"
+    </div>
+   <div className="mt-5 flex flex-row space-x-2 justify-end px-4">
+       <select
+        className="p-2 rounded-2xl bg-white text-black"
         value={formData.priority}
         onChange={(e) => setFormData({ ...formData, priority: e.target.value })}
       >
@@ -70,7 +73,7 @@ function TaskForm({tasks,setTasks,}: {tasks: Task[];setTasks: React.Dispatch<Rea
         <option value="high">High</option>
       </select>
       <select
-        className="p-2 rounded text-black"
+        className="p-2 rounded-2xl bg-white text-black"
         value={formData.frequency}
         onChange={(e) =>
           setFormData({ ...formData, frequency: e.target.value })
@@ -82,10 +85,11 @@ function TaskForm({tasks,setTasks,}: {tasks: Task[];setTasks: React.Dispatch<Rea
       </select>
       <button
         type="submit"
-        className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded text-white"
+        className="bg-pink-800 hover:bg-pink-900 px-4 py-2 rounded text-white"
       >
         Add Task
       </button>
+   </div>
     </form>
   );
 }

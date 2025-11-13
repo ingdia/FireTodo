@@ -3,8 +3,10 @@ import React, { useState, useEffect } from "react";
 import TaskList from "./TaskList";
 import TaskForm from "./TaskForm";
 import { Task } from "../types/taskTypes";
-import EditTaskModel from "../components/EditTaskModel";
-import Navbar from "../components/Navbar";
+import EditTaskModel from "./components/EditTaskModel";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hello";
+import Footer from "./components/Footer";
 
 function Page() {
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -46,10 +48,13 @@ function Page() {
     setTasks(myTaskList)
   }
   return (
-    <div className="p-20 bg-gray-400/90 text-gray-300 font-serif min-h-screen">
+    <div className=" bg-gray-100 text-gray-500 font-serif min-h-screen">
       <Navbar/>
-      <h1 className="text-3xl font-bold mb-6">Task Board</h1>
+      {/* <h1 className="text-3xl font-bold mb-6">Task Board</h1> */}
+    <div className=" m-14 px-10 py-2 rounded-[50px] flex flex-row justify-between  bg-pink-900/80 text-white">
+      <Hero/>
       <TaskForm tasks={tasks} setTasks={setTasks} />
+    </div>
       <TaskList tasks={tasks}  onDelete={handleDelete} onEdit={setEditingTask} />
       {
         editingTask && (
@@ -60,6 +65,7 @@ function Page() {
           />
         )
       }
+      <Footer/>
     </div>
   );
 }

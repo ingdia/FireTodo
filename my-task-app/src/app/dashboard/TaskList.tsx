@@ -11,8 +11,8 @@ type TaskListProps = {
 
 function TaskList({ tasks, onDelete,onEdit }: TaskListProps) {
   return (
-    <div>
-      <h2 className="text-2xl font-bold mb-4">Task List</h2>
+    <div className="px-20">
+      <h2 className="text-2xl font-bold mb-4">Task Board</h2>
       <div className="grid grid-cols-4 gap-4">
         {tasks.length > 0 ? (
           tasks.map((task) => <TaskCard key={task.id} task={task} onDelete={onDelete} onEdit={onEdit} />)

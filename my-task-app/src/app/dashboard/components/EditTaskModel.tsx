@@ -1,5 +1,5 @@
 import React from 'react'
-import {Task} from "../types/taskTypes"
+import {Task} from "../../types/taskTypes"
 import { useState } from 'react'
 
 type taskPropType ={
