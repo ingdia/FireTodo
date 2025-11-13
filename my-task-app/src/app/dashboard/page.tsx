@@ -22,11 +22,26 @@ function Page() {
     fetchTasks();
   }, []);
 
+  
+
+  async function handleDelete(taskId:string){
+    try{
+       await fetch(`/api/tasks/${taskId}`, 
+       {
+        method: "DELETE",
+       })
+       setTasks(tasks.filter((t)=>t.id !== taskId))
+    }
+    catch(error){
+      console.log(error)
+    }
+  }
+
   return (
     <div className="p-20 bg-gray-400/90 text-gray-300 font-serif min-h-screen">
       <h1 className="text-3xl font-bold mb-6">Task Board</h1>
       <TaskForm tasks={tasks} setTasks={setTasks} />
-      <TaskList tasks={tasks} />
+      <TaskList tasks={tasks}  onDelete={handleDelete} />
     </div>
   );
 }
