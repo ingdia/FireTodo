@@ -40,17 +40,17 @@ export default function UserProfile() {
 
   return (
     <div className="flex items-center gap-3 bg-gray-700/60 px-4 py-2 rounded-xl shadow-md">
-      {/* Circle with initials */}
+      
       <div className="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center text-white font-bold">
         {userInitials}
       </div>
 
-      {/* Email */}
+      
       <div className="text-sm text-gray-200">
         <p className="font-semibold">{user.email}</p>
       </div>
 
-      {/* Logout button */}
+      
       <button
         onClick={handleLogout}
         className="ml-4 bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-white text-sm font-medium transition-colors"
