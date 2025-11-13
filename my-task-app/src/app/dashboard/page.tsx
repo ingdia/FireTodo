@@ -4,6 +4,7 @@ import TaskList from "./TaskList";
 import TaskForm from "./TaskForm";
 import { Task } from "../types/taskTypes";
 import EditTaskModel from "../components/EditTaskModel";
+import Navbar from "../components/Navbar";
 
 function Page() {
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -46,6 +47,7 @@ function Page() {
   }
   return (
     <div className="p-20 bg-gray-400/90 text-gray-300 font-serif min-h-screen">
+      <Navbar/>
       <h1 className="text-3xl font-bold mb-6">Task Board</h1>
       <TaskForm tasks={tasks} setTasks={setTasks} />
       <TaskList tasks={tasks}  onDelete={handleDelete} onEdit={setEditingTask} />

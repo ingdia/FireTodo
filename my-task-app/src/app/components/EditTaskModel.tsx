@@ -32,7 +32,7 @@ function EditTaskModel({task, onClose, onSave}: taskPropType) {
 <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
       <form
         onSubmit={handleSubmit}
-        className="bg-gray p-6 rounded flex flex-col gap-2 w-80"
+        className="bg-gray-300 text-black p-6 rounded flex flex-col gap-2 w-80"
       >
         <input
           value={Data.title}
@@ -51,7 +51,7 @@ function EditTaskModel({task, onClose, onSave}: taskPropType) {
           placeholder="Description"
         />
         <div className="flex gap-2">
-          <button type="submit" className="bg-blue-600 text-white px-4 py-1 rounded">
+          <button type="submit" className="bg-pink-900 text-white px-4 py-1 rounded">
             Save
           </button>
           <button type="button" onClick={onClose} className="px-4 py-1 border rounded">
