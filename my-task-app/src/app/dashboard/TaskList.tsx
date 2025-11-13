@@ -11,7 +11,7 @@ type TaskListProps = {
 
 function TaskList({ tasks, onDelete,onEdit }: TaskListProps) {
   return (
-    <div className="px-20">
+    <div className="px-20 min-h-screen">
       <h2 className="text-2xl font-bold mb-4">Task Board</h2>
       <div className="grid grid-cols-4 gap-4">
         {tasks.length > 0 ? (

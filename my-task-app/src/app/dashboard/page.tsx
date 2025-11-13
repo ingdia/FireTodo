@@ -7,6 +7,7 @@ import EditTaskModel from "./components/EditTaskModel";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hello";
 import Footer from "./components/Footer";
+import { auth } from "../lib/firebaseConfig";
 
 function Page() {
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -14,19 +15,33 @@ function Page() {
 
 
   // Load tasks initially
-  useEffect(() => {
-    async function fetchTasks() {
-      try {
-        const res = await fetch("/api/tasks");
-        const data: Task[] = await res.json();
-        setTasks(data);
-      } catch (err) {
-        console.error("Error fetching tasks:", err);
+ useEffect(() => {
+  async function fetchTasks() {
+    try {
+      const user = auth.currentUser;
+      if (!user) {
+        console.log("No user logged in — skipping fetch");
+        return;
       }
-    }
 
-    fetchTasks();
-  }, []);
+      const token = await user.getIdToken();
+
+      const res = await fetch("/api/tasks", {
+        headers: {
+          "Authorization": `Bearer ${token}`,
+        },
+      });
+
+      if (!res.ok) throw new Error("Failed to fetch tasks");
+      const data: Task[] = await res.json();
+      setTasks(data);
+    } catch (err) {
+      console.error("Error fetching tasks:", err);
+    }
+  }
+
+  fetchTasks();
+}, []);
 
   
 

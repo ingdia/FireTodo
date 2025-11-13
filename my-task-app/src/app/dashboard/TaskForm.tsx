@@ -1,6 +1,8 @@
 "use client";
 import React, { useState } from "react";
 import { Task } from "../types/taskTypes";
+import { auth } from "../lib/firebaseConfig";
+
 
 function TaskForm({tasks,setTasks,}: {tasks: Task[];setTasks: React.Dispatch<React.SetStateAction<Task[]>>;})
  {
@@ -11,33 +13,43 @@ function TaskForm({tasks,setTasks,}: {tasks: Task[];setTasks: React.Dispatch<Rea
     frequency: "once",
   });
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
+  
 
-    try {
-      const res = await fetch("/api/tasks", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
+ async function handleSubmit(e: React.FormEvent) {
+  e.preventDefault();
 
-      const newTask = await res.json();
-
-      
-      setTasks([...tasks, newTask]);
-
-      // Clear form
-      setFormData({
-        title: "",
-        description: "",
-        priority: "medium",
-        frequency: "once",
-      });
-    } catch (error) {
-      console.error("Error adding task:", error);
+  try {
+    const user = auth.currentUser;
+    if (!user) {
+      alert("You must be logged in to add a task!");
+      return;
     }
-  }
+    const token = await user.getIdToken();
 
+    const res = await fetch("/api/tasks", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`, 
+      },
+      body: JSON.stringify(formData),
+    });
+
+    if (!res.ok) throw new Error("Failed to add task");
+    const newTask = await res.json();
+
+    setTasks([...tasks, newTask]);
+
+    setFormData({
+      title: "",
+      description: "",
+      priority: "medium",
+      frequency: "once",
+    });
+  } catch (error) {
+    console.error("Error adding task:", error);
+  }
+}
   return (
     <form
       onSubmit={handleSubmit}
