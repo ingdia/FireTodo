@@ -13,6 +13,8 @@ async function fetchTasks(){
         try{
                 const taskFromDB = await fetch("/api/tasks")
                 const response: Task[] = await taskFromDB.json();
+                console.log("Fetched tasks from API:", response);
+
                 setTasks(response);
             }
         catch (error){
