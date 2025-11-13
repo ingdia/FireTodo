@@ -1,14 +1,34 @@
-import React from 'react'
-import TaskList from './TaskList'
-import TaskForm from './TaskForm'
+"use client";
+import React, { useState, useEffect } from "react";
+import TaskList from "./TaskList";
+import TaskForm from "./TaskForm";
+import { Task } from "../types/taskTypes";
 
-function page() {
+function Page() {
+  const [tasks, setTasks] = useState<Task[]>([]);
+
+  // Load tasks initially
+  useEffect(() => {
+    async function fetchTasks() {
+      try {
+        const res = await fetch("/api/tasks");
+        const data: Task[] = await res.json();
+        setTasks(data);
+      } catch (err) {
+        console.error("Error fetching tasks:", err);
+      }
+    }
+
+    fetchTasks();
+  }, []);
+
   return (
-    <div className=' p-20 bg-gray-400/90 text-gray-300 space-x-2 font-serif min-h-screen'>page
-        <TaskList/>
-        <TaskForm/>
+    <div className="p-20 bg-gray-400/90 text-gray-300 font-serif min-h-screen">
+      <h1 className="text-3xl font-bold mb-6">Task Board</h1>
+      <TaskForm tasks={tasks} setTasks={setTasks} />
+      <TaskList tasks={tasks} />
     </div>
-  )
+  );
 }
 
-export default page
+export default Page;

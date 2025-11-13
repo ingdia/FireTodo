@@ -1,115 +1,92 @@
-'use client';
-import React, { useState } from 'react';
+"use client";
+import React, { useState } from "react";
+import { Task } from "../types/taskTypes";
 
-function TaskForm() {
-  const [task, setTask] = useState({
-    title: '',
-    description: '',
-    priority: 'medium',
-    frequency: 'once',
+function TaskForm({tasks,setTasks,}: {tasks: Task[];setTasks: React.Dispatch<React.SetStateAction<Task[]>>;})
+ {
+  const [formData, setFormData] = useState({
+    title: "",
+    description: "",
+    priority: "medium",
+    frequency: "once",
   });
-
-  const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState('');
-
-  
-  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
-    const { name, value } = e.target;
-    setTask((prev) => ({
-      ...prev,
-      [name]: value, // update only the changed field
-    }));
-  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setLoading(true);
-    setMessage('');
 
     try {
-      const res = await fetch('/api/tasks', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(task),
+      const res = await fetch("/api/tasks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
       });
 
-      if (!res.ok) throw new Error('Failed to create task');
+      const newTask = await res.json();
 
-      const data = await res.json();
-      console.log(' Task created:', data);
-      setMessage(' Task added successfully!');
+      
+      setTasks([...tasks, newTask]);
 
-      // reset form
-      setTask({
-        title: '',
-        description: '',
-        priority: 'medium',
-        frequency: 'once',
+      // Clear form
+      setFormData({
+        title: "",
+        description: "",
+        priority: "medium",
+        frequency: "once",
       });
-    } catch (err) {
-      console.error(err);
-      setMessage('Failed to create task.');
-    } finally {
-      setLoading(false);
+    } catch (error) {
+      console.error("Error adding task:", error);
     }
   }
 
   return (
-    <div className="max-w-md mx-auto mt-6 p-4 border rounded-xl shadow">
-      <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-        <input
-          type="text"
-          name="title"
-          placeholder="Task title"
-          value={task.title}
-          onChange={handleChange}
-          className="border p-2 rounded"
-          required
-        />
-
-        <input
-          type="text"
-          name="description"
-          placeholder="Task description"
-          value={task.description}
-          onChange={handleChange}
-          className="border p-2 rounded"
-        />
-
-        <select
-          name="priority"
-          value={task.priority}
-          onChange={handleChange}
-          className="border p-2 rounded"
-        >
-          <option value="low">Low</option>
-          <option value="medium">Medium</option>
-          <option value="high">High</option>
-        </select>
-
-        <select
-          name="frequency"
-          value={task.frequency}
-          onChange={handleChange}
-          className="border p-2 rounded"
-        >
-          <option value="once">Once</option>
-          <option value="daily">Daily</option>
-          <option value="weekly">Weekly</option>
-          <option value="monthly">Monthly</option>
-        </select>
-
-        <button
-          type="submit"
-          disabled={loading}
-          className="bg-green-500 hover:bg-green-600 text-white p-2 rounded"
-        >
-          {loading ? 'Adding...' : 'Add Task'}
-        </button>
-      </form>
-
-      {message && <p className="mt-3 text-center">{message}</p>}
-    </div>
+    <form
+      onSubmit={handleSubmit}
+      className="bg-white/10 p-6 rounded-lg mb-8 flex flex-col gap-3"
+    >
+      <input
+        type="text"
+        placeholder="Enter task title"
+        className="p-2 rounded text-black"
+        value={formData.title}
+        onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+        required
+      />
+      <input
+        type="text"
+        placeholder="Enter task description"
+        className="p-2 rounded text-black"
+        value={formData.description}
+        onChange={(e) =>
+          setFormData({ ...formData, description: e.target.value })
+        }
+      />
+      <select
+        className="p-2 rounded text-black"
+        value={formData.priority}
+        onChange={(e) => setFormData({ ...formData, priority: e.target.value })}
+      >
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+      <select
+        className="p-2 rounded text-black"
+        value={formData.frequency}
+        onChange={(e) =>
+          setFormData({ ...formData, frequency: e.target.value })
+        }
+      >
+        <option value="once">Once</option>
+        <option value="daily">Daily</option>
+        <option value="weekly">Weekly</option>
+      </select>
+      <button
+        type="submit"
+        className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded text-white"
+      >
+        Add Task
+      </button>
+    </form>
   );
 }
 
