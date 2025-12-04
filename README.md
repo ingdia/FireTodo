@@ -122,23 +122,17 @@ This is a protected CRUD application that combines Firebase Authentication and F
 
 ## 🌐 Deployment Link
 
-**Live Application**: [https://fire-todo-zeta.vercel.app](https://fire-todo-zeta.vercel.app)
+**Live Application**: [https://fire-todo-zeta.vercel.app](https://fire-todo-mu.vercel.app/dashboard)
 
-### Deploying to Vercel
-
-1. Push your code to GitHub
-2. Import your repository in [Vercel](https://vercel.com)
-3. Add environment variables in Vercel project settings
-4. Deploy!
 
 ##  Testing Credentials
 
-For evaluation purposes, you can use the following demo account:
+For evaluation purposes, you can **login** using the following demo account:
 
 - **Email**: `testuser@gmail.com`
 - **Password**: `test1234`
 
-> **Note**: This account exists in Firebase Authentication with sample tasks in Firestore for demonstration purposes.
+> **Note**: This account exists in Firebase Authentication with sample tasks in Firestore for demonstration purposes. Simply use these credentials on the login page to access the dashboard and test all features.
 
 ##  Project Structure
 
