@@ -48,11 +48,13 @@ This is a protected CRUD application that combines Firebase Authentication and F
 ##  Screenshots
 
 ### Login Page
-![Login Page](https://via.placeholder.com/800x400?text=Login+Page)
+![Login Page]<img width="1366" height="633" alt="screencapture-fire-todo-mu-vercel-app-2025-12-04-18_38_08" src="https://github.com/user-attachments/assets/3f86ad00-fa16-4010-9fb1-112dea1d65a2" />
+
 *Secure login interface with email and password authentication*
 
 ### Dashboard
-![Dashboard](https://via.placeholder.com/800x400?text=Dashboard+with+User+Greeting)
+![Dashboard]<img width="1366" height="1205" alt="screencapture-localhost-3000-dashboard-2025-12-04-18_18_04" src="https://github.com/user-attachments/assets/bba31697-fcb6-40ba-99ea-75ca99d87170" />
+
 *Personalized dashboard showing user greeting and task management interface*
 
 ##  Setup Instructions
