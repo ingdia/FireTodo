@@ -48,11 +48,11 @@ This is a protected CRUD application that combines Firebase Authentication and F
 ##  Screenshots
 
 ### Login Page
-![Login Page](coming soon)
+![Login Page](https://via.placeholder.com/800x400?text=Login+Page)
 *Secure login interface with email and password authentication*
 
 ### Dashboard
-![Dashboard](coming sonn)
+![Dashboard](https://via.placeholder.com/800x400?text=Dashboard+with+User+Greeting)
 *Personalized dashboard showing user greeting and task management interface*
 
 ##  Setup Instructions
@@ -120,7 +120,7 @@ This is a protected CRUD application that combines Firebase Authentication and F
 
 ## 🌐 Deployment Link
 
-**Live Application**: [coming soon]
+**Live Application**: [https://fire-todo-zeta.vercel.app](https://fire-todo-zeta.vercel.app)
 
 ### Deploying to Vercel
 

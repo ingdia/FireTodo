@@ -1,19 +1,14 @@
-import { signOut } from "firebase/auth/cordova";
+import { signOut, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../lib/firebaseConfig";
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword, } from "firebase/auth";
 
-
-export const register = (email:string, password:string) => {
-   createUserWithEmailAndPassword(auth,email, password);
-    console.log("User registered");
-
+export const register = (email: string, password: string) => {
+  return createUserWithEmailAndPassword(auth, email, password);
 }
 
-export const login = (email:string, password:string) => {
-  signInWithEmailAndPassword(auth,email, password);
-  console.log("User logged in");
+export const login = (email: string, password: string) => {
+  return signInWithEmailAndPassword(auth, email, password);
 }
 
-export const logout = () =>{
-    signOut(auth);
+export const logout = () => {
+  return signOut(auth);
 }

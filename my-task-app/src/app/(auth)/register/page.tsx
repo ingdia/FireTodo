@@ -4,6 +4,7 @@ import Link from 'next/link'
 import React from 'react'
 import {register} from '../auth'
 import { useRouter } from 'next/navigation'
+import { getFirebaseErrorMessage } from '../../utils/errorMessages'
 
 function Page() {
   const router = useRouter();
@@ -17,17 +18,17 @@ function Page() {
     try {
       setLoading(true);
       setError(null);
-       await register(email, password);
-       alert(" Registration successful!");
-       router.push("/login");
+      await register(email, password);
+      alert("Registration successful!");
+      router.push("/login");
     }
     catch (error: unknown) {
-      setError("Failed to register user");
+      console.error("Registration error:", error);
+      setError(getFirebaseErrorMessage(error));
     }
     finally {
       setLoading(false);
     }
-   
   }
  
 
@@ -47,6 +48,7 @@ function Page() {
         </div>
         <form className='flex flex-col justify-center w-90 items-center gap-4 bg-gray-200/10 p-10 ' onSubmit={handleSubmit} >
           <h1 className='font-semibold text-2xl '>Sign Up</h1>
+          {error && <p className='text-red-300 text-sm'>{error}</p>}
           <input type="email" placeholder='Email' id='email' className='p-2 m-2 text-white  w-70 rounded-full bg-gray-300/20' onChange={(event)=> setEmail(event.target.value)} required/>
           <input type="password" placeholder='Password' className='p-2 m-2  text-white  w-70 rounded-full bg-gray-300/20' onChange={(event) => setPassword(event.target.value)} required/>
           <button type='submit' className='bg-white text-amber-950 px-20 p-2 m-2 rounded-full font-bold hover:bg-gray-200' disabled={loading}>Register</button>

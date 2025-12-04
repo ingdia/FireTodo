@@ -39,28 +39,22 @@ export default function UserProfile() {
   };
 
   return (
-    <div className="flex justify-between items-center  transparent px-12 py-3  shadow-md">
-      
-<div className="flex flex-row justify-center items-center gap-4">
-        <div className="w-10 h-10 rounded-full bg-pink-900 flex items-center justify-center text-white font-bold">
-        {userInitials}
+    <div className="flex border rounded-full justify-between items-center bg-transparent px-3 sm:px-6 lg:px-12 py-2 sm:py-3 shadow-md">
+      <div className="flex flex-row justify-center items-center gap-2 sm:gap-4">
+        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-pink-900 flex items-center justify-center text-white font-bold text-xs sm:text-sm">
+          {userInitials}
+        </div>
+        <div className="text-xs sm:text-sm text-pink-900 hidden sm:block">
+          <p className="font-semibold">hello! {user.email}</p>
+        </div>
       </div>
-
-      
-      <div className="text-sm text-pink-900">
-        <p className="font-semibold">hello! {user.email}</p>
-      </div>
-</div>
-
-      
       <button
         onClick={handleLogout}
-        className="ml-4 bg-red-700 hover:bg-red-800 px-8 py-2 rounded-full text-white text-sm font-medium transition-colors"
+        className="ml-2 sm:ml-4 bg-red-700 hover:bg-red-800 px-3 sm:px-6 lg:px-8 py-1 sm:py-2 rounded-full text-white text-xs sm:text-sm font-medium transition-colors"
       >
         Logout
-       
-        
       </button>
     </div>
   );
+}
 }

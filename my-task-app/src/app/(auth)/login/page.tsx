@@ -4,6 +4,7 @@ import React from 'react'
 import {login} from "../auth"
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { getFirebaseErrorMessage } from '../../utils/errorMessages'
 
 
 function Login() {
@@ -19,11 +20,12 @@ function Login() {
       setLoading(true);
       setError(null);
       await login(email, password);
-      alert(" Login successful!");
+      alert("Login successful!");
       router.push("/dashboard")
     }
-    catch (err: unknown) {
-      setError("Failed to login user");
+    catch (err: any) {
+      console.error("Login error:", err);
+      setError(getFirebaseErrorMessage(err));
     }
     finally{
       setLoading(false);
@@ -45,6 +47,7 @@ function Login() {
         </div>
         <form className='flex flex-col justify-center w-90 items-center gap-4 bg-gray-200/10 p-10 ' onSubmit={handleSubmit}>
           <h1 className='font-semibold text-2xl '>Login</h1>
+          {error && <p className='text-red-300 text-sm'>{error}</p>}
           <input type="email" placeholder='Email' id='email' className='p-2 m-2 text-white  w-70 rounded-full bg-gray-300/20' onChange={(event) => setEmail(event.target.value)} />
           <input type="password" placeholder='Password' className='p-2 m-2  text-white  w-70 rounded-full bg-gray-300/20' onChange={(event) => setPassword(event.target.value)}/>
           <button type='submit' className='bg-white text-amber-950 px-20 p-2 m-2 rounded-full font-bold hover:bg-gray-200' disabled={loading}>LogIn</button>
